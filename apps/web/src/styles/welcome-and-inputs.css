@@ -113,9 +113,8 @@
 .step-header h2 {
   margin-bottom: 0;
   font-size: 1.22rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-main);
-  letter-spacing: -0.01em;
 }
 /* Glassmorphism search lock overlay */
 /* Card Search & Actions */
@@ -148,7 +147,7 @@ input[type="number"] {
 }
 .currency-prefix {
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.9rem;
   margin-right: 10px;
   user-select: none;
@@ -190,7 +189,7 @@ input[type="number"] {
   margin-bottom: 24px;
   width: 100%;
   background: var(--bg-surface);
-  border: 2px solid var(--color-primary);
+  border: 1px solid var(--border-color);
   box-shadow: var(--shadow-card);
   position: relative;
   overflow: hidden;
@@ -204,37 +203,35 @@ input[type="number"] {
 .result-box h2 {
   font-size: 1.6rem;
   color: var(--text-main);
-  font-weight: 850;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 .val-amount {
   font-family: var(--font-display);
-  color: var(--color-accent);
+  color: var(--text-main);
   text-shadow: none;
   font-size: 2.2rem;
-  font-weight: 950;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 .card-item {
   align-items: center;
-  background: var(--gradient-card-bg);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-sm);
   display: flex;
   min-height: 72px;
   padding: 16px;
   text-align: left;
-  backdrop-filter: blur(10px);
   transition: background 0.15s, border-color 0.15s, transform 0.1s;
 }
 .card-item:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-card);
   border-color: rgba(255, 255, 255, 0.2);
 }
 .card-item.selected:hover {
   border-color: var(--color-primary);
-  background: rgba(88, 166, 255, 0.05);
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
 }
 .card-item:active {
   transform: scale(0.99);
