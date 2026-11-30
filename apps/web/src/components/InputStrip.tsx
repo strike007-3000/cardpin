@@ -210,7 +210,7 @@ export default function InputStrip({
             onChange={(e) => setIsForeignSpend(e.target.checked)}
           />
           <label htmlFor="foreign-spend-checkbox">
-            <PlaneIcon /> Spending abroad (applies FX fee)
+            <PlaneIcon /> Spending abroad (FX fee if your card charges one)
           </label>
         </div>
       </fieldset>
