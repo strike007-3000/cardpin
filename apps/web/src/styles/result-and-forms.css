@@ -21,9 +21,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  border-bottom: 1px solid var(--border-color);
   margin-bottom: 20px;
-  padding-bottom: 16px;
   gap: 16px;
   flex-wrap: wrap;
 }
@@ -52,8 +50,17 @@
   display: flex;
   flex-wrap: wrap;
   font-size: 0.875rem;
-  gap: 14px;
-  padding-top: 20px;
+  gap: 16px;
+  padding-top: 16px;
+}
+.source-strip a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--text-muted) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.source-strip a:hover {
+  color: var(--text-main);
 }
 /* Enhanced links */
 a {
@@ -105,7 +112,7 @@ a:hover {
 .segmented-control button.active {
   background: var(--color-primary-solid);
   color: var(--text-inverse);
-  font-weight: 700;
+  font-weight: 500;
 }
 /* Enhanced helper text */
 /* Enhanced badges */
@@ -114,30 +121,26 @@ a:hover {
   border-radius: 999px;
   display: inline-flex;
   font-size: 0.82rem;
-  font-weight: 700;
-  padding: 6px 12px;
+  font-weight: 500;
+  padding: 4px 12px;
   white-space: nowrap;
-  text-transform: uppercase;
 }
 .quiet-pill {
   background: var(--bg-card);
   color: var(--text-quiet);
 }
 .badge {
-  background: var(--gradient-secondary);
-  color: #06160a;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--success-text);
   margin-bottom: 10px;
 }
 .badge--neutral {
-  background: var(--bg-muted-badge);
-  color: #f3f4f6;
+  color: var(--text-muted);
 }
 .unlock-tag {
-  background: var(--color-indigo);
-  color: var(--text-inverse);
+  color: var(--text-quiet);
   font-size: 0.75rem;
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
   margin-bottom: 0;
 }
 /* Enhanced spacing and padding */
@@ -211,9 +214,9 @@ a:hover {
 .alt-card-bar {
   position: absolute;
   top: 0; left: 0; bottom: 0;
-  background: rgba(167, 139, 250, 0.06);
+  background: color-mix(in srgb, var(--text-main) 6%, transparent);
   z-index: -1;
-  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: width var(--transition-normal);
   border-radius: var(--radius-sm) 0 0 var(--radius-sm);
 }
 .alt-value {
@@ -333,6 +336,13 @@ a:hover {
   border-radius: 16px;
   padding: clamp(20px, 4vw, 32px);
 }
+.result-hero-box .result-header {
+  flex-direction: column;
+  gap: 12px;
+}
+.result-hero-box .val-display {
+  text-align: left;
+}
 .result-hero-box .result-header h2 {
   font-size: clamp(1.4rem, 4vw, 2rem);
   margin-top: 0.25rem;
@@ -343,9 +353,7 @@ a:hover {
   line-height: 1;
 }
 .result-hero-box .val-label {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   margin-top: 6px;
 }
@@ -361,11 +369,10 @@ a:hover {
   font-size: 0.9rem;
 }
 .unlock-banner {
-  margin-top: 1.25rem;
-  padding: 1rem;
-  border-radius: 8px;
-  background: var(--bg-unlock);
-  border: 1px solid var(--border-color);
+  margin-top: 16px;
+  border-top: 1px solid var(--border-color);
+  padding: 16px 0 0;
+  border-radius: 0;
 }
 .unlock-banner-head {
   flex-wrap: wrap;
@@ -376,13 +383,13 @@ a:hover {
 }
 .unlock-amount {
   color: var(--success-text);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.95rem;
 }
 .unlock-banner h4 {
   margin: 0.4rem 0 0.2rem;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .unlock-banner p {
   font-size: 0.85rem;

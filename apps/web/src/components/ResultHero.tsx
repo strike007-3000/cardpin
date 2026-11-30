@@ -41,7 +41,7 @@ export default function ResultHero({
         <div className="result-header">
           <div>
             <span className={`badge ${isFallbackCard ? "badge--neutral" : ""}`}>
-              {isFallbackCard ? "Best Base Card" : "Best Card"}
+              {isFallbackCard ? "Best base card" : "Best card"}
             </span>
             <h2>{bestResult.card.name}</h2>
             <p className="card-meta">
@@ -56,7 +56,7 @@ export default function ResultHero({
 
         {nonAmexAlt && (
           <p className="result-note">
-            Amex not accepted? Use <strong>{nonAmexAlt.card.name}</strong> ({rewardAmount(nonAmexAlt)}).
+            If Amex is refused, use <strong>{nonAmexAlt.card.name}</strong> ({rewardAmount(nonAmexAlt)}).
           </p>
         )}
 
@@ -107,7 +107,7 @@ export default function ResultHero({
           <div className="unlock-banner">
             <div className="unlock-banner-head">
               <span className="badge unlock-tag">
-                Next Card to Unlock
+                Next card to unlock
               </span>
               <span className="unlock-amount">
                 {bestResult.rec.unownedUnlockCard.rewardType === "points"
@@ -151,7 +151,7 @@ export default function ResultHero({
 
               let reasonTag: React.ReactNode = "";
               if (isCapReached) reasonTag = <><WarnIcon /> Cap reached</>;
-              else if (isMinSpendNotMet) reasonTag = <><WarnIcon /> Min spend €{minSpend} not met</>;
+              else if (isMinSpendNotMet) reasonTag = <><WarnIcon /> Min spend {result.card.currency} {minSpend} not met</>;
               else if (!rule) reasonTag = "No bonus rule";
 
               return (
@@ -160,7 +160,7 @@ export default function ResultHero({
                   <span className="alt-name">{result.card.name}</span>
                   <span className="alt-value">
                     {reasonTag ? <span className="alt-reason">{reasonTag}</span> : null}
-                    {result.rule ? rewardAmount(result) : "€0.00"}
+                    {result.rule ? rewardAmount(result) : `${result.card.currency} 0.00`}
                   </span>
                 </div>
               );

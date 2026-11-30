@@ -269,12 +269,11 @@
 .catalog-card-issuer {
   font-size: 0.75rem;
   color: var(--text-muted);
-  text-transform: uppercase;
-  font-weight: bold;
+  font-weight: 500;
 }
 .catalog-card-name {
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
 }
 .search-input-wrapper {

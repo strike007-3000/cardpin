@@ -32,7 +32,7 @@ export default function WelcomeBanner({
         <div className="welcome-banner-left">
           <span className="welcome-icon"><BulbIcon /></span>
           <span>
-            Select cards in your wallet &rarr; search merchant &rarr; find best rewards.
+            Add your cards, enter a purchase, see which one to use
           </span>
           <button
             type="button"
@@ -56,27 +56,27 @@ export default function WelcomeBanner({
         <div className="welcome-banner-details">
           <div className="welcome-details-grid">
             <div>
-              <h3>1. Stage 1: Context Setting</h3>
+              <h3>1. Set the purchase</h3>
               <p>
-                Select your owned cards, specify transaction currency, merchant category, and transaction amount to anchor the reward calculation.
+                Choose the cards you own, then enter the merchant or category, the amount and the currency.
               </p>
             </div>
             <div>
-              <h3>2. Stage 2: Recommendation Rationale</h3>
+              <h3>2. See the best card</h3>
               <p>
-                View your instant <strong>Tap This Card Now</strong> recommendation alongside plain-English story rationale explaining net return math and fee offsets.
+                CardPin shows which card to tap, the net return after fees, and why it won.
               </p>
             </div>
             <div>
-              <h3>3. Stage 3: Portfolio Opportunity Story</h3>
+              <h3>3. Find a better card</h3>
               <p>
-                CardPin calculates un-owned catalog cards and highlights your next best unlock opportunity with exact comparative return deltas.
+                If a card you don&apos;t own would return more, it shows the difference.
               </p>
             </div>
             <div>
-              <h3>Community Sourced</h3>
+              <h3>Community data</h3>
               <p>
-                Data is community-driven. Unsupported cards/rewards are intentionally omitted instead of guessed. Verify terms with your issuer.
+                Rewards are community sourced. Anything unverified is left out, not guessed. Check terms with your issuer.
               </p>
             </div>
           </div>

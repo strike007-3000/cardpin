@@ -12,7 +12,7 @@ export default function NavigationBar({ isScrolled = false }: NavigationBarProps
         <h1 className="brand-name">CardPin</h1>
       </div>
       <p className="subtitle">
-        Maximize your credit card rewards. Compare cashback, points, and miles to find the best card in your wallet for groceries, travel, and shopping instantly.
+        Pick the card in your wallet that returns the most for this purchase
       </p>
     </header>
   );

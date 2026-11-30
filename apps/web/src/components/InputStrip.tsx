@@ -24,7 +24,7 @@ function getCurrencySymbol(curr: string): string {
     case "JPY":
       return "¥";
     case "CHF":
-      return "₣";
+      return "CHF ";
     default:
       return `${curr} `;
   }
@@ -151,7 +151,7 @@ export default function InputStrip({
           </div>
 
           <div className="form-group form-group--spend">
-            <label htmlFor="spend-input">Spend Amount</label>
+            <label htmlFor="spend-input">Spend amount</label>
             <div className="spend-input-wrapper">
               <span className="currency-prefix">{spendCurrency}</span>
               <input
@@ -189,7 +189,7 @@ export default function InputStrip({
               <option value="EUR">EUR (€)</option>
               <option value="USD">USD ($)</option>
               <option value="GBP">GBP (£)</option>
-              <option value="CHF">CHF (₣)</option>
+              <option value="CHF">CHF</option>
               <option value="JPY">JPY (¥)</option>
               <option value="CAD">CAD ($)</option>
               <option value="AUD">AUD ($)</option>
@@ -210,7 +210,7 @@ export default function InputStrip({
             onChange={(e) => setIsForeignSpend(e.target.checked)}
           />
           <label htmlFor="foreign-spend-checkbox">
-            <PlaneIcon /> Spending abroad / Foreign transaction (applies FX fee if non-zero)
+            <PlaneIcon /> Spending abroad (applies FX fee)
           </label>
         </div>
       </fieldset>
