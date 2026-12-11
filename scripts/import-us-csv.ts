@@ -1,3 +1,7 @@
+// Imports bulk US credit-card dumps from data/us/raw_import.csv into the
+// US dataset. The CSV is supplied locally and intentionally not committed to
+// the repository (see .gitignore); place it at data/us/raw_import.csv before
+// running this script.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
