@@ -8,6 +8,7 @@ import "../styles/wallet.css";
 import "../styles/layout.css";
 import { Inter, Manrope } from "next/font/google";
 import Logo from "./logo";
+import { darkModeInitScript } from "../lib/dark-mode";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
@@ -31,15 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                if (localStorage.getItem('darkMode') === 'true') {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-              } catch (_) {}
-            `,
+            __html: darkModeInitScript(),
           }}
         />
       </head>

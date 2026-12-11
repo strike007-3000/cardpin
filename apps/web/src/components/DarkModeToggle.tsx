@@ -1,29 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {
+  DARK_MODE_MEDIA_QUERY,
+  resolveDarkMode,
+  persistDarkMode,
+  applyDarkModeClass,
+} from "../lib/dark-mode";
 
 export default function DarkModeToggle() {
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
-    const isDark = localStorage.getItem("darkMode") === "true";
+    const media = typeof window !== "undefined" && window.matchMedia
+      ? window.matchMedia(DARK_MODE_MEDIA_QUERY)
+      : null;
+    const isDark = resolveDarkMode(localStorage, media);
     setIsDarkMode(isDark);
-    if (isDark) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    applyDarkModeClass(isDark);
   }, []);
 
   const toggleDarkMode = () => {
     const newMode = !isDarkMode;
     setIsDarkMode(newMode);
-    if (newMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-    localStorage.setItem("darkMode", String(newMode));
+    applyDarkModeClass(newMode);
+    persistDarkMode(localStorage, newMode);
   };
 
   return (
