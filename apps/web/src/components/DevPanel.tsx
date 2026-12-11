@@ -56,6 +56,7 @@ export default function DevPanel({
                 <option value="be">Belgium (BE)</option>
                 <option value="de">Germany (DE)</option>
                 <option value="nl">Netherlands (NL)</option>
+                <option value="us">United States (US)</option>
               </select>
             </div>
             <div className="dev-flex-col">
