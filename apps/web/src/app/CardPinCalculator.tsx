@@ -145,7 +145,7 @@ export default function CardPinCalculator() {
         const fxFee = isForeign ? convertedSpend * (card.fxFeePercentage ?? 0) : 0;
         let grossValue = 0;
 
-        const bgCap = rule?.cap ?? rule?.conditions?.cap;
+        const bgCap = rule?.conditions?.cap;
         const minSpend = rule?.conditions?.minSpend ?? 0;
         const monthlySpend = cardMonthlySpends[card.id] ?? 0;
 

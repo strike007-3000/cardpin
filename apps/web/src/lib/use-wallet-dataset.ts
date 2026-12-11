@@ -49,18 +49,32 @@ export function useWalletDataset(country: string, audience: "consumer" | "busine
     fetchDataset();
   }, [country]);
 
-  // Load monthly spends from localStorage when dataset is available
+  // Load monthly spends from localStorage when dataset is available.
+  // Stale keys from earlier months are removed in the same pass so storage
+  // does not grow forever.
   useEffect(() => {
-    if (typeof window !== "undefined" && dataset) {
-      const spends: Record<string, number> = {};
-      dataset.cards.forEach((card) => {
-        const saved = localStorage.getItem(`cardpin:monthly_spend:${monthKey()}:${card.id}`);
-        if (saved) {
-          spends[card.id] = Number(saved) || 0;
-        }
-      });
-      setCardMonthlySpends(spends);
+    if (typeof window === "undefined" || !dataset) return;
+    const currentMonth = monthKey();
+    const spends: Record<string, number> = {};
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key || !key.startsWith("cardpin:monthly_spend:")) continue;
+      const monthSegment = key.split(":")[2];
+      if (monthSegment !== currentMonth) {
+        keysToRemove.push(key);
+        continue;
+      }
+      // Keep the rest of the loop guard-free; the current-month key's cardId
+      // is the tail of the key.
+      const cardId = key.split(":").slice(3).join(":");
+      const saved = localStorage.getItem(key);
+      if (saved !== null && dataset.cards.some((card) => card.id === cardId)) {
+        spends[cardId] = Number(saved) || 0;
+      }
     }
+    for (const key of keysToRemove) localStorage.removeItem(key);
+    setCardMonthlySpends(spends);
   }, [dataset]);
 
   const availableCards = useMemo(

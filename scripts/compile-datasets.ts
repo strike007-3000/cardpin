@@ -133,6 +133,7 @@ async function main() {
     const issuerIds = new Set(issuersParsed.map((i) => i.id));
     const cardIds = new Set(cardsParsed.map((c) => c.id));
     const merchantIds = new Set(merchantsParsed.map((m) => m.id));
+    const rewardRuleIds = new Set(rewardRulesParsed.map((r) => r.id));
 
     // Relational Integrity and Country Matching Validations
     for (const card of cardsParsed) {
@@ -148,6 +149,13 @@ async function main() {
       }
       if (card.sourceProof) {
         validateSourceAttribution(card.sourceProof, `Card "${card.id}" source proof`);
+      }
+      for (const ruleId of card.rewardRules) {
+        if (!rewardRuleIds.has(ruleId)) {
+          throw new Error(
+            `Relational Integrity Error: Card "${card.id}" references non-existent rewardRule "${ruleId}".`
+          );
+        }
       }
     }
 

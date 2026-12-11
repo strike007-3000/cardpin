@@ -35,3 +35,6 @@ graphify-out/
 
 # local preview config
 .claude/
+
+# Raw US import dump (supplied locally, not tracked)
+data/us/raw_import.csv

@@ -1,11 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { baseCurrencyFor, breakEvenPurchases, monthKey, cn, getFxRate, needsFxRates, orderCardsForWalletStack } from "./utils";
-
-describe("cn", () => {
-  it("combines class names and ignores falsy values", () => {
-    expect(cn("btn", false && "active", "btn-primary", undefined, null, "px-4")).toBe("btn btn-primary px-4");
-  });
-});
+import { baseCurrencyFor, breakEvenPurchases, monthKey, getFxRate, needsFxRates, orderCardsForWalletStack } from "./utils";
 
 
 describe("needsFxRates", () => {

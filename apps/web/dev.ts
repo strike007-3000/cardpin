@@ -35,7 +35,7 @@ const devServer = http.createServer((req, res) => {
           return;
         }
 
-        const allowedCountries = ["be", "de", "nl"];
+        const allowedCountries = ["be", "de", "nl", "us"];
         const allowedDataTypes = ["issuers", "cards", "merchants", "rewardRules"];
 
         if (!allowedCountries.includes(country.toLowerCase()) || !allowedDataTypes.includes(dataType)) {

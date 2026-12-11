@@ -30,6 +30,9 @@ jobs:
       - name: Validate Datasets
         run: pnpm validate:data
 
+      - name: Check Compiled Bundles Are Up to Date
+        run: pnpm compile:data && git diff --exit-code apps/web/public/data
+
       - name: TypeScript Typecheck
         run: pnpm typecheck
 

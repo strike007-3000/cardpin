@@ -1,4 +1,4 @@
-const CACHE_NAME = "cardpin-v1.2.18";
+const CACHE_NAME = "cardpin-dev"; // build-time injector rewrites this to cardpin-v<version>
 const ASSETS = [
   "/",
   "/favicon.ico",

@@ -189,7 +189,7 @@ When the best card is on the `amex` network, the result shows the best alternati
 A floating toggle switches between light and dark themes (saved in `localStorage`). The service worker precaches the app shell and the `be`, `de`, `nl` and `us` datasets; its cache name tracks the app version so releases refresh cached data.
 
 ### Mobile Merchant Suggestions
-The merchant field uses a custom suggestion list (up to 8 matches, 44px tap targets) instead of the native `<datalist>`, whose popup could not be styled or positioned on phones. It is a `combobox`/`listbox`; arrow-key navigation is not implemented yet.
+The merchant field uses a custom suggestion list (up to 8 matches, 44px tap targets) instead of the native `<datalist>`, whose popup could not be styled or positioned on phones. It is a `combobox`/`listbox` with full keyboard support: ArrowUp/ArrowDown moves the highlight, Enter selects the highlighted match, and Escape closes the list.
 
 ## Production Features (v1.2.16)
 
@@ -197,7 +197,7 @@ The merchant field uses a custom suggestion list (up to 8 matches, 44px tap targ
 Expanded CardPin dataset coverage to include **166 US credit cards**, **16 major issuers** (Chase, American Express, Citi, Capital One, Bank of America, U.S. Bank, Discover, Wells Fargo, etc.), and **345 welcome bonus & reward rules**.
 
 ### Automated CSV Data Import Pipeline
-Introduced a node-based CSV import runner (`scripts/import-us-csv.ts`) to ingest bulk credit card data dumps, map raw card attributes to Zod schemas with unique kebab-case IDs (`${issuerId}-${rawName}-${rawCardId}`), and validate generated JSON entities against `CountryCardsJsonSchema`, `CountryIssuersJsonSchema`, and `CountryRewardRulesJsonSchema` prior to writing to disk. Run `pnpm compile:data` as a follow-up step to bundle the dataset for the frontend app.
+Introduced a node-based CSV import runner (`scripts/import-us-csv.ts`) to ingest bulk credit card data dumps, map raw card attributes to Zod schemas with unique kebab-case IDs (`${issuerId}-${rawName}-${rawCardId}`), and validate generated JSON entities against `CountryCardsJsonSchema`, `CountryIssuersJsonSchema`, and `CountryRewardRulesJsonSchema` prior to writing to disk. The raw CSV is supplied locally and is intentionally not committed (see `.gitignore`); the runner fails with a clear error if `data/us/raw_import.csv` is missing. Run `pnpm compile:data` as a follow-up step to bundle the dataset for the frontend app.
 
 ### Uncategorized Base Earning Fallbacks
 Universal base reward rules are kept uncategorized (`!r.category`) so that the recommendation engine (`recommendBestCard()`) matches them as general fallback rules for all transaction categories when no category-specific bonus rules apply.
@@ -257,7 +257,7 @@ Owned cards use a stable vertical stack with a consistent visible header for eve
 ### Accessible, Responsive Workflow
 CardPin uses keyboard-visible focus states, semantic selectable cards with proper `role="button"` accessibility, an accessible native card-catalog dialog, and touch-friendly actions. On small screens, wallet spacing is compressed so the purchase search remains close to the selected cards. Search controls stay disabled until a card is selected and provide a direct route to the catalog.
 
-The interface uses the operating system font stack to avoid a render-blocking third-party font request. Live exchange rates are fetched only after a currency other than the country's base currency is selected. Recommendations wait for a valid selected-currency rate, preventing missing or malformed rates from silently treating foreign spend as base-currency spend.
+The interface loads the Inter and Manrope fonts via `next/font/google`. Live exchange rates are fetched only after a currency other than the country's base currency is selected. Recommendations wait for a valid selected-currency rate, preventing missing or malformed rates from silently treating foreign spend as base-currency spend.
 
 ### Offline-First PWA (Progressive Web App)
 CardPin is configured as a fully installable PWA. A Service Worker (`sw.js`) caches the application shell and country datasets (`/data/*.json`) locally. Base-currency recommendations work offline; foreign-currency recommendations also work when a valid rate is available in the session cache.

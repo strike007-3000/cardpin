@@ -127,3 +127,74 @@ describe("recommendBestCard", () => {
     expect(res.unownedUnlockCard?.convertedValue).toBe(5.0); // 5% of 100
   });
 });
+
+const mockCapCard: Card = {
+  id: "card-cap",
+  name: "Cap Card",
+  issuerId: "issuer-1",
+  country: "BE",
+  network: "visa",
+  annualFee: 0,
+  fxFeePercentage: 0,
+  currency: "EUR",
+  rewardRules: ["rule-cap"],
+  source: "community",
+  lastUpdated: "2026-01-01"
+};
+
+const mockCapRule: RewardRule = {
+  id: "rule-cap",
+  cardId: "card-cap",
+  country: "BE",
+  rewardType: "cashback_percentage",
+  rewardValue: 0.05,
+  conditions: { cap: 2.5 },
+  source: { sourceUrl: "https://example.com", verifiedAt: "2026-01-01", verifiedBy: "test" },
+  lastUpdated: "2026-01-01"
+};
+
+const mockCapDataset: CountryDataset = {
+  country: "BE",
+  issuers: [{ id: "issuer-1", name: "Bank 1" }],
+  cards: [mockCapCard],
+  merchants: [],
+  rewardRules: [mockCapRule]
+};
+
+describe("reward caps and unlock toggle", () => {
+  it("caps reward at the rule cap when spend would exceed it", () => {
+    const res = recommendBestCard({
+      ownedCards: [mockCapCard],
+      country: "BE",
+      dataset: mockCapDataset,
+      spendAmount: 100,
+    });
+    // 5% of 100 = 5, capped at 2.5
+    expect(res.bestCard?.id).toBe("card-cap");
+    expect(res.convertedValue).toBe(2.5);
+  });
+
+  it("earns 0 extra when monthly spend has already reached the cap", () => {
+    const res = recommendBestCard({
+      ownedCards: [mockCapCard],
+      country: "BE",
+      dataset: mockCapDataset,
+      spendAmount: 100,
+      cardMonthlySpends: { "card-cap": 50 }, // 5% of 50 = 2.5 earned already
+    });
+    expect(res.bestCard?.id).toBe("card-cap");
+    expect(res.convertedValue).toBe(0);
+  });
+
+  it("returns no unowned unlock when includeUnownedCards is false", () => {
+    const res = recommendBestCard({
+      category: "groceries",
+      ownedCards: [mockCardA],
+      country: "BE",
+      dataset: mockDataset,
+      spendAmount: 100,
+      includeUnownedCards: false,
+    });
+    expect(res.unownedUnlockCard).toBeNull();
+  });
+});

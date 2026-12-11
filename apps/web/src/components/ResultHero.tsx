@@ -139,7 +139,7 @@ export default function ResultHero({
               const percentage = bestValue > 0 ? Math.min(100, Math.max(0, (result.netValue / bestValue) * 100)) : 0;
               
               const rule = result.rule;
-              const cap = rule?.cap ?? rule?.conditions?.cap;
+              const cap = rule?.conditions?.cap;
               const minSpend = rule?.conditions?.minSpend ?? 0;
               const monthlySpend = cardMonthlySpends[result.card.id] ?? 0;
               const isCapReached = cap !== undefined && (monthlySpend * (rule?.rewardValue ?? 0)) >= cap;
