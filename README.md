@@ -189,7 +189,7 @@ When the best card is on the `amex` network, the result shows the best alternati
 A floating toggle switches between light and dark themes (saved in `localStorage`). The service worker precaches the app shell and the `be`, `de`, `nl` and `us` datasets; its cache name tracks the app version so releases refresh cached data.
 
 ### Mobile Merchant Suggestions
-The merchant field uses a custom suggestion list (up to 8 matches, 44px tap targets) instead of the native `<datalist>`, whose popup could not be styled or positioned on phones. It is a `combobox`/`listbox`; arrow-key navigation is not implemented yet.
+The merchant field uses a custom suggestion list (up to 8 matches, 44px tap targets) instead of the native `<datalist>`, whose popup could not be styled or positioned on phones. It is a `combobox`/`listbox` with full keyboard support: ArrowUp/ArrowDown moves the highlight, Enter selects the highlighted match, and Escape closes the list.
 
 ## Production Features (v1.2.16)
 
@@ -257,7 +257,7 @@ Owned cards use a stable vertical stack with a consistent visible header for eve
 ### Accessible, Responsive Workflow
 CardPin uses keyboard-visible focus states, semantic selectable cards with proper `role="button"` accessibility, an accessible native card-catalog dialog, and touch-friendly actions. On small screens, wallet spacing is compressed so the purchase search remains close to the selected cards. Search controls stay disabled until a card is selected and provide a direct route to the catalog.
 
-The interface uses the operating system font stack to avoid a render-blocking third-party font request. Live exchange rates are fetched only after a currency other than the country's base currency is selected. Recommendations wait for a valid selected-currency rate, preventing missing or malformed rates from silently treating foreign spend as base-currency spend.
+The interface loads the Inter and Manrope fonts via `next/font/google`. Live exchange rates are fetched only after a currency other than the country's base currency is selected. Recommendations wait for a valid selected-currency rate, preventing missing or malformed rates from silently treating foreign spend as base-currency spend.
 
 ### Offline-First PWA (Progressive Web App)
 CardPin is configured as a fully installable PWA. A Service Worker (`sw.js`) caches the application shell and country datasets (`/data/*.json`) locally. Base-currency recommendations work offline; foreign-currency recommendations also work when a valid rate is available in the session cache.
