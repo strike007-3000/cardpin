@@ -108,7 +108,7 @@ function evaluateCardForSpend(
     let estimatedValue = activeRule.rewardValue;
     let convertedValue = 0;
 
-    const capValue = activeRule.cap ?? activeRule.conditions?.cap;
+    const capValue = activeRule.conditions?.cap;
     const minSpend = activeRule.conditions?.minSpend ?? 0;
     const monthlySpend = cardMonthlySpends?.[card.id] ?? 0;
 

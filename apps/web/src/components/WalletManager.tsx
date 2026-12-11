@@ -76,14 +76,6 @@ function getCardThemeClass(issuerId: string, network: string) {
   return "card-theme-fallback-amex";
 }
 
-function CapBadge({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="cap-badge">
-      <WarnIcon /> {children}
-    </span>
-  );
-}
-
 interface WalletCardProps {
   card: Card;
   issuerName: string;
@@ -298,7 +290,7 @@ export default function WalletManager({
                 const cardRules = dataset?.rewardRules.filter((r) => r.cardId === card.id) ?? [];
                 const monthlySpend = cardMonthlySpends[card.id] ?? 0;
                 const isCapExhausted = cardRules.some((rule) => {
-                  const cap = rule.cap ?? rule.conditions?.cap;
+                  const cap = rule.conditions?.cap;
                   return cap !== undefined && monthlySpend * rule.rewardValue >= cap;
                 });
                 return (

@@ -79,8 +79,6 @@ export const RewardRuleSchema = z.object({
     .optional()
     .default({}),
 
-  cap: z.number().nonnegative().optional(),
-
   // Source Attribution
   source: SourceAttributionSchema,
   lastUpdated: z.string().min(1).optional().default(new Date().toISOString())

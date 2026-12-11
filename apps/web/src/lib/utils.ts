@@ -11,12 +11,6 @@ export type CardCalc = {
   label: string;
 };
 
-import { clsx, type ClassValue } from "clsx";
-
-export function cn(...inputs: ClassValue[]) {
-  return clsx(inputs);
-}
-
 // Rewards are computed in the country's own currency; rates are quoted per 1 EUR.
 export function baseCurrencyFor(country: string) {
   return country.toLowerCase() === "us" ? "USD" : "EUR";

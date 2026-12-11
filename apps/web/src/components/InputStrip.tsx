@@ -7,29 +7,6 @@ function formatCategory(category: string) {
   return category.replaceAll("-", " ");
 }
 
-function getCurrencySymbol(curr: string): string {
-  switch (curr.toUpperCase()) {
-    case "USD":
-    case "CAD":
-    case "AUD":
-      return "$";
-    case "EUR":
-      return "€";
-    case "GBP":
-      return "£";
-    case "INR":
-      return "₹";
-    case "SGD":
-      return "S$";
-    case "JPY":
-      return "¥";
-    case "CHF":
-      return "CHF ";
-    default:
-      return `${curr} `;
-  }
-}
-
 interface InputStripProps {
   merchantQuery: string;
   setMerchantQuery: (q: string) => void;
@@ -173,7 +150,7 @@ export default function InputStrip({
                   className={`preset-chip ${spendInput === amt ? "preset-chip--active" : ""}`}
                   onClick={() => setSpendInput(amt)}
                 >
-                  {getCurrencySymbol(spendCurrency)}{amt}
+                  {new Intl.NumberFormat(undefined, { style: "currency", currency: spendCurrency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(Number(amt))}
                 </button>
               ))}
             </div>
