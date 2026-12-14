@@ -14,7 +14,7 @@ const DEFAULT_FX_RATES: Record<string, number> = {
   chf: 0.94,
 };
 
-const FX_API_URL = process.env.NEXT_PUBLIC_FX_API_URL || "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json";
+const FX_API_URL = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json";
 
 export function useFxRates(spendCurrency: string, baseCurrency = "EUR"): UseFxRatesResult {
   const [fxRates, setFxRates] = useState<Record<string, number>>(DEFAULT_FX_RATES);

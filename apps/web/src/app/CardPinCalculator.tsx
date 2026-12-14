@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { recommendBestCard } from "@cardpin/engine";
 import { baseCurrencyFor, getFxRate, rewardLabel, rewardAmount, cleanExplanation } from "../lib/utils";
 import type { CardCalc } from "../lib/utils";
 import { useFxRates } from "../lib/use-fx-rates";
 import { useWalletDataset } from "../lib/use-wallet-dataset";
-import { useDevTools } from "../lib/use-dev-tools";
 import MainLayout from "../components/MainLayout";
 import NavigationBar from "../components/NavigationBar";
 import CountryAudienceSelector from "../components/CountryAudienceSelector";
@@ -15,8 +15,13 @@ import ResultHero from "../components/ResultHero";
 import WalletManager from "../components/WalletManager";
 import StatusBanner from "../components/StatusBanner";
 import WelcomeBanner from "../components/WelcomeBanner";
-import { WrenchIcon } from "../components/Icons";
-import DevPanel from "../components/DevPanel";
+
+// Dev tools exist only under `next dev`. NODE_ENV is inlined at build time, so the
+// dynamic import (and the localhost fetch behind it) is dropped from production bundles.
+const DevTools =
+  process.env.NODE_ENV === "development"
+    ? dynamic(() => import("../components/DevTools"), { ssr: false })
+    : () => null;
 
 function normalizeSpend(raw: string) {
   const parsed = Number(raw);
@@ -38,9 +43,8 @@ export default function CardPinCalculator() {
   const [showFullInstructions, setShowFullInstructions] = useState<boolean>(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const { fxRates, fxStatus } = useFxRates(spendCurrency, baseCurrency);
+  const { fxRates, fxStatus, isFxRateMissing } = useFxRates(spendCurrency, baseCurrency);
   const walletDataset = useWalletDataset(country, audience);
-  const devTools = useDevTools();
 
   const {
     dataset,
@@ -51,7 +55,6 @@ export default function CardPinCalculator() {
     cardMonthlySpends,
     activeCardId,
     setActiveCardId,
-    availableCards,
     ownedCards,
     categoriesList,
     catalogSearch,
@@ -177,10 +180,6 @@ export default function CardPinCalculator() {
         const unitValue = rule?.rewardType === "points" || rule?.rewardType === "miles" ? pointValue : 1;
         const netValue = Math.max(0, grossValue * unitValue - fxFee);
 
-        const displayGross = grossValue;
-        const displayNet = netValue;
-        const displayFxFee = fxFee;
-
         return {
           card,
           rule,
@@ -189,17 +188,17 @@ export default function CardPinCalculator() {
             unownedUnlockCard: overallRec.unownedUnlockCard,
           },
           rewardType: rec.rewardType,
-          grossValue: displayGross,
-          fxFee: displayFxFee,
-          netValue: displayNet,
+          grossValue,
+          fxFee,
+          netValue,
           label: rewardLabel({
             card,
             rule,
             rec,
             rewardType: rec.rewardType,
-            grossValue: displayGross,
-            fxFee: displayFxFee,
-            netValue: displayNet,
+            grossValue,
+            fxFee,
+            netValue,
             label: "",
           }),
         };
@@ -224,7 +223,6 @@ export default function CardPinCalculator() {
   const merchantNames = useMemo(() => dataset?.merchants.map((m) => m.name).sort() ?? [], [dataset]);
 
   const hasSearch = merchantQuery.trim() !== "" || categoryQuery !== "";
-  const isFxRateMissing = getFxRate(fxRates, spendCurrency, baseCurrency) === null;
   // Best result is top rule-matching card, or fallback to top base card if no specific rule matched
   const bestResult = cardResults.find((result) => result.rule) ?? cardResults[0] ?? null;
   const alternatives = cardResults.filter((result) => result.card.id !== bestResult?.card.id).slice(0, 4);
@@ -239,7 +237,6 @@ export default function CardPinCalculator() {
           fxStatus={fxStatus}
           spendCurrency={spendCurrency}
           error={error}
-          bestResultExists={bestResult !== null}
           handleOpenCatalog={handleOpenCatalog}
         />
       );
@@ -327,7 +324,6 @@ export default function CardPinCalculator() {
               country={country}
               ownedCardIds={ownedCardIds}
               ownedCards={ownedCards}
-              availableCards={availableCards}
               activeCardId={activeCardId}
               setActiveCardId={setActiveCardId}
               cardMonthlySpends={cardMonthlySpends}
@@ -349,29 +345,7 @@ export default function CardPinCalculator() {
         />
       )}
 
-      {devTools.isDevMode && !devTools.showDevPanel && (
-        <button
-          type="button"
-          onClick={() => devTools.setShowDevPanel(true)}
-          className="dev-fab"
-        >
-          <WrenchIcon /> Dev Tools
-        </button>
-      )}
-
-      {devTools.showDevPanel && (
-        <DevPanel
-          country={devTools.devCountry}
-          setCountry={devTools.setDevCountry}
-          dataType={devTools.devDataType}
-          setDataType={devTools.setDevDataType}
-          devJson={devTools.devJson}
-          setDevJson={devTools.setDevJson}
-          devStatus={devTools.devStatus}
-          onMerge={devTools.handleMergeSubmit}
-          onClose={() => devTools.setShowDevPanel(false)}
-        />
-      )}
+      <DevTools />
     </>
   );
 }

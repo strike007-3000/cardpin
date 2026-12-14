@@ -1,8 +1,7 @@
-import { spawn } from "node:child_process";
+import { spawn, execSync } from "node:child_process";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -56,7 +55,7 @@ const devServer = http.createServer((req, res) => {
         const fileContent = fs.readFileSync(dataFilePath, "utf8");
         const currentJson = JSON.parse(fileContent);
 
-        const arrayKey = dataType === "rewardRules" ? "rewardRules" : dataType;
+        const arrayKey = dataType;
         if (!currentJson || !Array.isArray(currentJson[arrayKey])) {
           res.writeHead(500, { "Content-Type": "application/json" });
           res.end(JSON.stringify({ error: `Invalid file structure in ${fileName}.json` }));
@@ -68,8 +67,6 @@ const devServer = http.createServer((req, res) => {
         if (!Array.isArray(data) && data) {
           if (Array.isArray(data[dataType])) {
             incomingItems = data[dataType];
-          } else if (Array.isArray(data[arrayKey])) {
-            incomingItems = data[arrayKey];
           }
         }
 

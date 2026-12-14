@@ -1,5 +1,3 @@
-import React from "react";
-
 const base = {
   className: "icon",
   viewBox: "0 0 24 24",

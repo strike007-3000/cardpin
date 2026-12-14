@@ -10,7 +10,7 @@ CardPin does not:
 - Send any user data, wallet choices or spend amounts to any server
 - Process any financial transactions
 
-The only external request is a read-only fetch of public currency exchange rates (a static JSON file on the jsDelivr CDN, overridable with `NEXT_PUBLIC_FX_API_URL`). It happens only when the user picks a spend currency different from the country's base currency, and it carries no user data.
+The only external request is a read-only fetch of public currency exchange rates (a static JSON file on the jsDelivr CDN). It happens only when the user picks a spend currency different from the country's base currency, and it carries no user data.
 
 ## Reporting a Vulnerability
 

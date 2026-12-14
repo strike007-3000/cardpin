@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { PlaneIcon } from "./Icons";
 
 function formatCategory(category: string) {

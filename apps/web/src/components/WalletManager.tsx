@@ -188,7 +188,6 @@ interface WalletManagerProps {
   country: string;
   ownedCardIds: string[];
   ownedCards: Card[];
-  availableCards: Card[];
   activeCardId: string | null;
   setActiveCardId: (id: string | null) => void;
   cardMonthlySpends: Record<string, number>;

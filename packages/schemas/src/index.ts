@@ -111,5 +111,4 @@ export const CountryDatasetSchema = z.object({
 export type Card = z.infer<typeof CardSchema>;
 export type Merchant = z.infer<typeof MerchantSchema>;
 export type RewardRule = z.infer<typeof RewardRuleSchema>;
-export type Issuer = z.infer<typeof IssuerSchema>;
 export type CountryDataset = z.infer<typeof CountryDatasetSchema>;

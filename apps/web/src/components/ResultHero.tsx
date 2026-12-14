@@ -145,7 +145,6 @@ export default function ResultHero({
               const isCapReached = cap !== undefined && (monthlySpend * (rule?.rewardValue ?? 0)) >= cap;
               
               // Evaluate minimum spend threshold against base currency spend
-              const rate = isForeignSpend ? result.fxFee / (spendAmount * (result.card.fxFeePercentage || 1)) : 1;
               const convertedSpend = isForeignSpend && result.fxFee > 0 ? spendAmount - result.fxFee : spendAmount;
               const isMinSpendNotMet = minSpend > 0 && convertedSpend < minSpend;
 
