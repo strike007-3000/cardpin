@@ -1,5 +1,7 @@
 import type { Card, Merchant, RewardRule, CountryDataset } from "@cardpin/schemas";
 
+export type RewardType = RewardRule["rewardType"];
+
 export type RecommendationInput = {
   merchant?: string;
   category?: string;
@@ -22,7 +24,7 @@ export type CardResult = {
   rule: RewardRule | null;
   estimatedValue: number; // Native unit (percentage, currency, points, or miles)
   convertedValue: number; // Converted to base currency for comparison
-  rewardType: "cashback_percentage" | "fixed_cashback" | "points" | "miles" | null;
+  rewardType: RewardType | null;
 };
 
 export type RecommendationOutput = {
@@ -30,21 +32,21 @@ export type RecommendationOutput = {
   bestRule: RewardRule | null;
   estimatedValue: number;
   convertedValue: number;
-  rewardType: "cashback_percentage" | "fixed_cashback" | "points" | "miles" | null;
+  rewardType: RewardType | null;
   explanation: string;
   alternatives: Array<{
     card: Card;
     rule: RewardRule | null;
     estimatedValue: number;
     convertedValue: number;
-    rewardType: "cashback_percentage" | "fixed_cashback" | "points" | "miles" | null;
+    rewardType: RewardType | null;
   }>;
   unownedUnlockCard?: {
     card: Card;
     rule: RewardRule | null;
     estimatedValue: number;
     convertedValue: number;
-    rewardType: "cashback_percentage" | "fixed_cashback" | "points" | "miles" | null;
+    rewardType: RewardType | null;
     explanation: string;
   } | null;
 };
@@ -112,82 +114,32 @@ function evaluateCardForSpend(
     const minSpend = activeRule.conditions?.minSpend ?? 0;
     const monthlySpend = cardMonthlySpends?.[card.id] ?? 0;
 
-    if (minSpend > 0 && spend < minSpend) {
+    // Remaining cap headroom; Infinity when the rule is uncapped.
+    const remaining =
+      capValue === undefined
+        ? Infinity
+        : Math.max(0, capValue - monthlySpend * activeRule.rewardValue);
+
+    if ((minSpend > 0 && spend < minSpend) || remaining === 0) {
       estimatedValue = 0;
       convertedValue = 0;
-    } else if (capValue !== undefined) {
-      const earnedSoFar = monthlySpend * activeRule.rewardValue;
-      const remainingReward = Math.max(0, capValue - earnedSoFar);
-
-      if (remainingReward === 0) {
-        estimatedValue = 0;
-        convertedValue = 0;
-      } else {
-        switch (activeRule.rewardType) {
-          case "cashback_percentage": {
-            let reward = spend * activeRule.rewardValue;
-            if (reward > remainingReward) reward = remainingReward;
-            estimatedValue = activeRule.rewardValue;
-            convertedValue = reward;
-            break;
-          }
-          case "fixed_cashback": {
-            let reward = activeRule.rewardValue;
-            if (reward > remainingReward) reward = remainingReward;
-            estimatedValue = reward;
-            convertedValue = reward;
-            break;
-          }
-          case "points": {
-            let reward = spend * activeRule.rewardValue;
-            if (reward > remainingReward) reward = remainingReward;
-            estimatedValue = reward;
-            if (valuations?.points !== undefined) {
-              convertedValue = reward * valuations.points;
-            } else {
-              convertedValue = 0;
-            }
-            break;
-          }
-          case "miles": {
-            let reward = spend * activeRule.rewardValue;
-            if (reward > remainingReward) reward = remainingReward;
-            estimatedValue = reward;
-            if (valuations?.miles !== undefined) {
-              convertedValue = reward * valuations.miles;
-            } else {
-              convertedValue = 0;
-            }
-            break;
-          }
-        }
-      }
     } else {
       switch (activeRule.rewardType) {
         case "cashback_percentage":
           estimatedValue = activeRule.rewardValue;
-          convertedValue = spend * activeRule.rewardValue;
+          convertedValue = Math.min(spend * activeRule.rewardValue, remaining);
           break;
         case "fixed_cashback":
-          estimatedValue = activeRule.rewardValue;
-          convertedValue = activeRule.rewardValue;
+          estimatedValue = Math.min(activeRule.rewardValue, remaining);
+          convertedValue = estimatedValue;
           break;
         case "points":
-          estimatedValue = spend * activeRule.rewardValue;
-          if (valuations?.points !== undefined) {
-            convertedValue = estimatedValue * valuations.points;
-          } else {
-            convertedValue = 0;
-          }
+        case "miles": {
+          const unit = valuations?.[activeRule.rewardType];
+          estimatedValue = Math.min(spend * activeRule.rewardValue, remaining);
+          convertedValue = unit !== undefined ? estimatedValue * unit : 0;
           break;
-        case "miles":
-          estimatedValue = spend * activeRule.rewardValue;
-          if (valuations?.miles !== undefined) {
-            convertedValue = estimatedValue * valuations.miles;
-          } else {
-            convertedValue = 0;
-          }
-          break;
+        }
       }
     }
 

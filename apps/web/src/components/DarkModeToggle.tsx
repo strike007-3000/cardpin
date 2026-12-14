@@ -12,9 +12,7 @@ export default function DarkModeToggle() {
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
-    const media = typeof window !== "undefined" && window.matchMedia
-      ? window.matchMedia(DARK_MODE_MEDIA_QUERY)
-      : null;
+    const media = window.matchMedia(DARK_MODE_MEDIA_QUERY);
     const isDark = resolveDarkMode(localStorage, media);
     setIsDarkMode(isDark);
     applyDarkModeClass(isDark);

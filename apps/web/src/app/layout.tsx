@@ -7,7 +7,6 @@ import "../styles/dev-panel.css";
 import "../styles/wallet.css";
 import "../styles/layout.css";
 import { Inter, Manrope } from "next/font/google";
-import Logo from "./logo";
 import { darkModeInitScript } from "../lib/dark-mode";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });

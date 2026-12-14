@@ -1,7 +1,5 @@
 "use client";
 
-import React from "react";
-
 function CreditCardPlaceholder() {
   return (
     <div className="placeholder-card-icon">
@@ -21,7 +19,6 @@ interface StatusBannerProps {
   fxStatus: "idle" | "loading" | "ready" | "error";
   spendCurrency: string;
   error: string | null;
-  bestResultExists: boolean;
   handleOpenCatalog: () => void;
 }
 
@@ -32,7 +29,6 @@ export default function StatusBanner({
   fxStatus,
   spendCurrency,
   error,
-  bestResultExists,
   handleOpenCatalog,
 }: StatusBannerProps) {
   if (error) {
