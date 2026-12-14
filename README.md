@@ -99,10 +99,10 @@ Run the following commands to validate the data and build the application:
 
 - **Format Datasets**: `pnpm format:data` (alphabetizes data collections and applies standard spacing)
 - **Validate Datasets**: `pnpm validate:data` (checks schema rules, duplicates, relational integrity, and formatting)
-- **List Stale Rules**: `pnpm check:stale [days]` (reward rules not re-verified in 180 days by default)
+- **List Stale Rules**: `pnpm check:stale [days]` (reward rules not re-verified in 180 days by default). Bump `verifiedAt` only after re-checking the cited source; never guess values.
 - **Check Source Links**: `npx tsx scripts/check-links.ts` (requests every source URL; slow on the US dataset)
 - **TypeScript Typecheck**: `pnpm typecheck`
-- **Lint Codebase**: `pnpm lint`
+- **Lint Codebase**: `pnpm lint` (only `apps/web` has a lint script; it runs ESLint with `--max-warnings 0`, so any warning fails the command)
 - **Run Unit Tests**: `pnpm test`
 - **Build Production App**: `pnpm build` (this compiles the datasets and builds the static Next.js export in `apps/web/out`)
 
@@ -130,7 +130,7 @@ pnpm compile:data
 
 ## Adding Data
 
-CardPin currently has datasets for Belgium (`data/be/`, 31 cards), Germany (`data/de/`, 31), Netherlands (`data/nl/`, 18), and United States (`data/us/`, 166). The US dataset has no merchants yet, so US recommendations work by category. Each dataset contains:
+CardPin currently has datasets for Belgium (`data/be/`, 31 cards), Germany (`data/de/`, 31), Netherlands (`data/nl/`, 18), and United States (`data/us/`, 166). The US dataset has no merchants yet, so merchant search returns nothing for it; the country selector therefore shows US as disabled ("coming soon") until merchants are added. To re-enable it, add merchants to `data/us/merchants.json`, run `pnpm compile:data`, then set `US_HAS_MERCHANTS = true` in `apps/web/src/components/CountryAudienceSelector.tsx`. Each dataset contains:
 
 - `issuers.json`
 - `cards.json`
@@ -186,7 +186,7 @@ The unlock banner shows the card's annual fee (or "No annual fee") and, when the
 When the best card is on the `amex` network, the result shows the best alternative on another network and its value, since Amex is often refused at European terminals.
 
 ### Dark Mode & Offline Shell
-A floating toggle switches between light and dark themes (saved in `localStorage`). The service worker precaches the app shell and the `be`, `de`, `nl` and `us` datasets; its cache name tracks the app version so releases refresh cached data.
+A floating toggle switches between light and dark themes (saved in `localStorage`). The service worker (`apps/web/public/sw.js`) precaches `/`, `/manifest.json`, `/icon.svg` and the `be`, `de`, `nl` and `us` datasets. Each asset is added individually (`Promise.allSettled`), so one missing file cannot empty the whole precache. When you add or remove a static asset, update the `ASSETS` list and check it against `apps/web/out/`. Its cache name tracks the app version so releases refresh cached data.
 
 ### Mobile Merchant Suggestions
 The merchant field uses a custom suggestion list (up to 8 matches, 44px tap targets) instead of the native `<datalist>`, whose popup could not be styled or positioned on phones. It is a `combobox`/`listbox` with full keyboard support: ArrowUp/ArrowDown moves the highlight, Enter selects the highlighted match, and Escape closes the list.
@@ -275,8 +275,11 @@ This utility parallel-scans all reference URLs inside the datasets to identify b
 ### Local Developer Data Manager
 To easily merge or update data without manual text editing:
 1. Run the local dev server: `pnpm dev`
-2. Open `http://localhost:3000/?dev=true` (`pnpm dev` also starts a local-only helper server on port 3001 that writes to `data/`)
+2. Open `http://localhost:3000/?dev=true` (`pnpm dev` also starts a local-only helper server on port 3001 that writes to `data/`). The dev tools are only bundled under `next dev` (`NODE_ENV === "development"`); production builds drop them, so `?dev=true` does nothing there.
 3. Click **🔧 Dev Tools** at the bottom-right corner to open the bulk importer modal. You can paste raw JSON arrays or objects and click **Merge & Recompile Datasets** to write, format, validate, and compile changes to disk automatically.
+
+### Dependency Overrides
+Security fixes for transitive dependencies are pinned in the `overrides:` block of `pnpm-workspace.yaml` (currently including `cross-spawn` and `minimatch`). Run `pnpm audit` after dependency changes and remove an override once the upstream package ships the fix itself.
 
 ## Disclaimer
 

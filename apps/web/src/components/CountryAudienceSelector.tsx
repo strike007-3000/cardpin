@@ -20,6 +20,12 @@ function GlobeIcon() {
   );
 }
 
+// US ships 166 cards and 345 reward rules but zero merchants (data/us/merchants.json),
+// so merchant search returns nothing. It stays listed but disabled until merchants exist.
+// To re-enable: add merchants to data/us/merchants.json, run `pnpm compile:data`, then set
+// US_HAS_MERCHANTS to true below.
+const US_HAS_MERCHANTS = false;
+
 interface CountryAudienceSelectorProps {
   country: string;
   setCountry: (country: string) => void;
@@ -50,7 +56,9 @@ export default function CountryAudienceSelector({
             <option value="be">BE (Belgium)</option>
             <option value="de">DE (Germany)</option>
             <option value="nl">NL (Netherlands)</option>
-            <option value="us">US (United States)</option>
+            <option value="us" disabled={!US_HAS_MERCHANTS}>
+              {US_HAS_MERCHANTS ? "US (United States)" : "US (United States) - coming soon"}
+            </option>
           </select>
         </div>
       </div>
