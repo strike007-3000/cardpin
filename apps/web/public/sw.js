@@ -1,7 +1,8 @@
 const CACHE_NAME = "cardpin-dev"; // build-time injector rewrites this to cardpin-v<version>
 const ASSETS = [
   "/",
-  "/favicon.ico",
+  "/manifest.json",
+  "/icon.svg",
   "/data/be.json",
   "/data/de.json",
   "/data/nl.json",
@@ -11,7 +12,9 @@ const ASSETS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS).catch(() => {});
+      // Add each asset on its own: cache.addAll rejects atomically, so a single 404
+      // would leave the whole precache empty. allSettled lets the rest succeed.
+      return Promise.allSettled(ASSETS.map((url) => cache.add(url)));
     })
   );
 });

@@ -46,7 +46,7 @@ Run the following commands to validate the data and build the application:
 - **Check Source Links**: `npx tsx scripts/check-links.ts` (requests every source URL in every dataset)
 - **Compile Datasets**: `pnpm compile:data` (performs validation and compiles to static JSON bundles)
 - **TypeScript Typecheck**: `pnpm typecheck`
-- **Lint Codebase**: `pnpm lint`
+- **Lint Codebase**: `pnpm lint` (only `apps/web` defines lint; it uses `--max-warnings 0`, so warnings fail)
 - **Run Unit Tests**: `pnpm test`
 - **Build Production App**: `pnpm build`
 
@@ -67,7 +67,7 @@ Country datasets live under `data/<country>/`. CardPin currently includes:
 - `data/be/`
 - `data/de/`
 - `data/nl/`
-- `data/us/` (166 cards, no merchants yet; contributions of US merchants are welcome)
+- `data/us/` (166 cards, no merchants yet; contributions of US merchants are welcome. US is disabled in the country selector until merchants exist; see `US_HAS_MERCHANTS` in `apps/web/src/components/CountryAudienceSelector.tsx`)
 
 Each country dataset contains:
 
@@ -93,7 +93,7 @@ CardPin data is community-sourced, so verification quality matters. Contributors
 - Record the date the source was checked.
 - Avoid guessing reward rates, fees, caps, exclusions, or eligibility rules.
 - Leave data out when no reliable official source is available.
-- Update stale `verifiedAt` dates only after re-checking the source.
+- Update stale `verifiedAt` dates only after re-checking the source. If the source is unreachable or the terms changed, leave the date alone and flag the rule in your PR.
 
 ## Reward Rule Source Requirements
 
@@ -154,7 +154,8 @@ Before requesting review, confirm:
 - `pnpm format:data` was run to sort and clean JSON files.
 - `pnpm validate:data` passes (validates schema, relational integrity, duplicates, and formatting).
 - `pnpm typecheck` passes.
-- `pnpm lint` passes.
+- `pnpm lint` passes with zero warnings.
+- If you touch `apps/web/public/sw.js` or add static assets, keep its `ASSETS` list in step with `apps/web/out/`.
 - `pnpm test` passes.
 - `pnpm build` passes.
 - Dataset changes include official source attribution.

@@ -19,7 +19,7 @@ pnpm check:stale
 # 3. TypeScript typecheck
 pnpm typecheck
 
-# 4. Lint the codebase
+# 4. Lint the codebase (zero warnings allowed: --max-warnings 0)
 pnpm lint
 
 # 5. Run unit tests
@@ -54,7 +54,7 @@ After building locally or deploying to a preview environment, verify the followi
    * Click the "&times;" dismiss button. Verify the banner disappears.
    * Refresh the page. Verify the banner remains dismissed (preference saved in `localStorage`).
 3. **Country & Audience Selection**:
-   * Switch between Belgium, Germany, Netherlands, and United States. Verify cards and catalog reload, and that the spend currency, reward labels and catalog fees switch to `USD` for the United States and `EUR` elsewhere.
+   * Switch between Belgium, Germany and Netherlands and verify cards and catalog reload. Verify the US option is disabled ("coming soon"). To test USD handling, temporarily set `US_HAS_MERCHANTS = true` locally (or use the dev panel under `pnpm dev`) and check the spend currency, reward labels and catalog fees switch to `USD`.
    * Switch between Personal and Business. Verify business-only cards are loaded.
 4. **Card Catalog Modal**:
    * Click **+ Add Cards**. Check that the searchable modal catalog opens.
@@ -87,13 +87,16 @@ After building locally or deploying to a preview environment, verify the followi
 11. **Mobile Merchant Suggestions**:
    * At a phone width (375px), type in the Merchant field and verify the suggestion list appears directly under the input, fits the screen, and tapping an item fills the field.
 12. **Local Developer Panel**:
+   * Run `pnpm dev` (dev tools only exist under `next dev`; they are not in production builds, so do not expect them on a deployed site).
    * Add `?dev=true` to the URL.
    * Verify the **🔧 Dev Tools** floating trigger button appears at the bottom-right corner.
    * Click it to open the bulk importer modal. Test merging cards/issuers JSON content.
 
 ## 4. Known Limitations
 
-* **Country Coverage**: Supports Belgium (BE), Germany (DE), Netherlands (NL), and United States (US).
+* **Country Coverage**: Belgium (BE), Germany (DE) and Netherlands (NL) are live. United States (US) data is bundled (cards and rules) but the country is disabled in the selector because it has no merchants; see `US_HAS_MERCHANTS` in `CountryAudienceSelector.tsx`.
+* **Stale data**: `pnpm check:stale` lists rules unverified for 180+ days. Only bump `verifiedAt` after re-checking the source; otherwise list them in the release notes.
+* **Service worker**: precache list in `apps/web/public/sw.js` must only name files present in `apps/web/out/` (`/`, `/manifest.json`, `/icon.svg`, `/data/*.json`).
 * **Valuations**: Points/miles use one user-selected value per point/mile (0.5¢ to 2¢, default 1¢) for all programs; per-program valuations are not implemented.
 * **Base currency**: USD for the United States, EUR for all other countries; the country-to-currency mapping is hard-coded in `baseCurrencyFor()`.
 * **Merchant suggestions**: the custom list supports touch and mouse but not arrow-key navigation.

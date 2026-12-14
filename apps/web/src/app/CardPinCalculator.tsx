@@ -262,6 +262,7 @@ export default function CardPinCalculator() {
     isFxRateMissing,
     fxStatus,
     spendCurrency,
+    baseCurrency,
     bestResult,
     handleOpenCatalog,
     spendAmount,
